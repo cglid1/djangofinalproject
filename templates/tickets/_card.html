@@ -1,0 +1,55 @@
+<div class="card mb-3">
+  <div class="row g-0">
+    <div class="col-md-4">
+      {% if e.image_url %}
+        <img src="{{ e.image_url }}" class="img-fluid rounded-start h-100 object-fit-cover" alt="{{ e.name }}">
+      {% endif %}
+    </div>
+    <div class="col-md-8">
+      <div class="card-body d-flex justify-content-between">
+        <div>
+          <h5 class="card-title">{{ e.name }}</h5>
+          <p class="fs-5 text-body-secondary mb-0"><i class="bi bi-geo-alt-fill"></i> {{ e.venue_name }}</p>
+          <small class="d-block">{{ e.address }}</small>
+          <small class="d-block">{{ e.city_state }}</small>
+          {% if e.venue_id %}
+            <button class="btn btn-link btn-sm p-0 venue-info-btn" data-venue-id="{{ e.venue_id }}">Venue info</button>
+          {% endif %}
+        </div>
+        <div class="text-end">
+          <div class="text-primary-emphasis fw-semibold">{{ e.date }}</div>
+          <div class="text-primary-emphasis">{{ e.time }}</div>
+          <a href="{{ e.url }}" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm mt-2">
+            <i class="bi bi-ticket-perforated"></i> Find tickets
+          </a>
+
+          {% if saved %}
+            <a href="{% url 'edit_event' e.pk %}" class="btn btn-outline-secondary btn-sm mt-2">Edit notes</a>
+            <form method="post" action="{% url 'delete_event' e.pk %}" class="d-inline">
+              {% csrf_token %}
+              <button class="btn btn-outline-danger btn-sm mt-2">Remove</button>
+            </form>
+            {% if e.notes %}<p class="small text-body-secondary mt-2 mb-0">{{ e.notes }}</p>{% endif %}
+          {% elif e.tm_id in saved_ids %}
+            <button class="btn btn-success btn-sm mt-2" disabled>Saved</button>
+          {% else %}
+            <form method="post" action="{% url 'save_event' %}" class="d-inline">
+              {% csrf_token %}
+              <input type="hidden" name="tm_id" value="{{ e.tm_id }}">
+              <input type="hidden" name="name" value="{{ e.name }}">
+              <input type="hidden" name="url" value="{{ e.url }}">
+              <input type="hidden" name="image_url" value="{{ e.image_url }}">
+              <input type="hidden" name="venue_id" value="{{ e.venue_id }}">
+              <input type="hidden" name="venue_name" value="{{ e.venue_name }}">
+              <input type="hidden" name="address" value="{{ e.address }}">
+              <input type="hidden" name="city_state" value="{{ e.city_state }}">
+              <input type="hidden" name="date" value="{{ e.date }}">
+              <input type="hidden" name="time" value="{{ e.time }}">
+              <button class="btn btn-success btn-sm mt-2"><i class="bi bi-bookmark-plus"></i> Save</button>
+            </form>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
