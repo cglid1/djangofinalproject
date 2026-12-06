@@ -122,7 +122,7 @@ def save_event(request):  # Create
 
 
 def saved(request):  # Read
-    return render(request, "TicketmasterFinalProject/saved.html",
+    return render(request, "TicketmasterFinalProject/tickets/saved.html",
                   {"events": SavedEvent.objects.order_by("-created_at")})
 
 
@@ -132,7 +132,7 @@ def edit_event(request, pk):  # Update
         ev.notes = request.POST.get("notes", "").strip()
         ev.save()
         return redirect("saved")
-    return render(request, "TicketmasterFinalProject/edit.html", {"event": ev})
+    return render(request, "TicketmasterFinalProject/tickets/edit.html", {"event": ev})
 
 
 @require_POST
